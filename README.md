@@ -1,7 +1,5 @@
-# legal-azure-data-pipeline
-Data pipeline for raw sql file decryption and ingestion into Databricks
-
 # Automated SQL reporting data Azure Pipeline
+Data pipeline for raw sql file decryption and ingestion into Databricks
 
 Project Overview:
 Designing and implementing an automated data engineering pipeline for ingesting and processing data exported as a raw sql file.
