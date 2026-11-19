@@ -1,2 +1,39 @@
 # legal-azure-data-pipeline
 Data pipeline for raw sql file decryption and ingestion into Databricks
+
+# Automated SQL reporting data Azure Pipeline
+
+Project Overview:
+Designing and implementing an automated data engineering pipeline for ingesting and processing data exported as a raw sql file.
+
+Automate the process of extracting a password protected zip folder and store the file in a data lake, reconstruct the tables in a staging database and create a linked service to Databricks for cleaning and preparing data using a Medallion Architecture.
+
+This repository contains only synthetic sanitized legal and financial data to simulate the structure and processing requirements of a reporting export without exposing confidential company data.
+
+# Engineering Problem
+
+The legal management system delivers reporting data as a SQL script containing table definitions and data insertion statements. The problem is that although the SQL file contains structured relational information, it is just a raw static sql file and it cannot be directly queried. 
+
+The system provides REST API endpoints with data accessible in JSON format, however, the data is high level and lacks granular detail. 
+
+Manually downloading and extracting these reports is repetitive and make data ingestion difficult to maintain. 
+
+The objective is to create a repeatable process automating file ingestion/extraction via a scheduled trigger and reconstruct relational tables in an Azure SQL database. The data will then be cleaned and transformed for analysis. 
+
+# Project Deliverable
+
+The primary deliverable is an automated data ingestion and processing pipeline, supported by infrastructure definitions, Python scripts, SQL code, synthetic test data and technical documentation.
+
+# Architecture
+
+How Azure services connect and exchange data
+
+
+# Implementation
+
+
+# Testing and validation
+
+# Technical decisions
+
+# Reproduction instructions
