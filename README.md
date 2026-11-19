@@ -24,7 +24,7 @@ The primary deliverable is an automated data ingestion and processing pipeline, 
 
 # Architecture
 
-How Azure services connect and exchange data
+
 
 
 # Implementation
