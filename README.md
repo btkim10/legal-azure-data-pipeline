@@ -26,10 +26,10 @@ The primary deliverable is an automated data ingestion and processing pipeline, 
 ![Azure Data Pipeline](docs/images/Data%20Factory%20Pipeline%20Diagram.png)
 
 # Implementation
-Used Logic App to authenticate and connect to the legal management platform. 
+Logic App workflow consists of a scheduled trigger that will run nightly that will send a request out to the legal management platform's reporting API endpoint. The client ID and client Secret are stored in an Azure Vault. The logic app is set up with a role S
 
 # Testing and validation
 
 # Technical decisions
-Used Logic App to 
+Used Logic App to make a request 
 # Reproduction instructions
