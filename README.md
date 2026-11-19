@@ -23,7 +23,7 @@ The objective is to create a repeatable process automating file ingestion/extrac
 The primary deliverable is an automated data ingestion and processing pipeline, supported by infrastructure definitions, Python scripts, SQL code, synthetic test data and technical documentation.
 
 # Architecture
-![Azure Data Pipeline](docs/images/Data-Factory-Pipeline-Diagram.png)
+![Azure Data Pipeline](docs/images/Data Factory Pipeline Diagram.png)
 flowchart TD
 
 # Implementation
