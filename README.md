@@ -26,7 +26,15 @@ The primary deliverable is an automated data ingestion and processing pipeline, 
 ![Azure Data Pipeline](docs/images/Data%20Factory%20Pipeline%20Diagram.png)
 
 # Implementation
-Logic App workflow consists of a scheduled trigger that will run nightly that will send a request out to the legal management platform's reporting API endpoint. The client ID and client Secret are stored in an Azure Vault. The logic app is set up with a role S
+Logic App workflow consists of a scheduled recurrence trigger running nightly. The Oath 2.0 credentials including the client secret, client id and refresh tokens are retrieved from the Azure Vault. The legal reporting API's Oath endpoint sends an access token and refresh token when it receives the authenticated request from the logic app. A new refresh token will be set for the next scheduled trigger.
+
+The logic app retrieves the password protected zip folder from the download URL provided by the Legal Reporting API endpoint and uploads it into a container in Azure Blob storage. 
+
+An Azure function app had to be integrated into the Logic App workflow to decrypt and extract the password protected zip file because Azure Logic App does not provide a native action for this operation. 
+
+Note: the scheduled trigger and zip file retrieval could have been implemented using Azure Function Apps but Azure Logic Apps was chosen because its visual workflow designer is easier to understand and communicate to non technical stakeholders. 
+
+The function App 
 
 # Testing and validation
 
