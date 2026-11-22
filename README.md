@@ -35,7 +35,11 @@ An Azure function app had to be integrated into the Logic App workflow to decryp
 Note: the scheduled trigger and zip file retrieval could have been implemented using Azure Function Apps but Azure Logic Apps was chosen because its visual workflow designer is easier to understand and communicate to non technical stakeholders. 
 
 Azure Role Based Access Control is configured to ensure the Logic App's managed identity is granted permission to access the blob storage and containers.
- 
+
+To upload the file into an Azure Blob Storage container, the official azure-storage-blob SDK was used. To install the required package: 
+`pip install azure-storage-blob azure-identity`
+
+The storage blob contributor role was assigned to the Azure function app's system defined identity. 
 
 # Testing and validation
 
