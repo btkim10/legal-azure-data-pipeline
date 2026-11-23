@@ -51,7 +51,8 @@ The legal reporting endpoint response structure is defined:
 
 The legal practice management platform (third party api provider) recommends using the api_endpoint returned rather than using the endpoint hard coded in the Azure Function App's environment variables. 
 
-To upload the file into an Azure Blob Storage container, the official azure-storage-blob SDK was used. To install the required package: 
+To upload the file into an Azure Blob Storage container, the official azure-storage-blob SDK was used. 
+To install the required package: 
 `pip install azure-storage-blob azure-identity`
 
 The storage blob contributor role was assigned to the Azure function app's system defined identity. 
