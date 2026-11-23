@@ -25,30 +25,55 @@ The primary deliverable is an automated data ingestion and processing pipeline, 
 # Architecture
 ![Azure Data Pipeline](docs/images/Data%20Factory%20Pipeline%20Diagram.png)
 
-# Implementation
-The Azure Logic App workflow uses a **Recurrence trigger** to execute nightly. It retrieves the OAuth 2.0 credentials, including the client ID, client secret and refresh token, from **Azure Key Vault**.
 
-These credentials are used to request a new access token from the API's OAuth token endpoint. The Logic App then sends an authenticated HTTP request to the Legal Reporting API endpoint, including the access token in the Authorization header.
+> [!NOTE]
+>
+> The production workflow used Azure Logic Apps to schedule and orchestrate API requests and data retrieval (see the paragraph below underneath the heading "Logic App"). For the portfolio implementation, this functionality was moved to Azure Functions to minimise the number of Azure resources required. 
 
-The Reporting API responds with a download URL for the generated SQL data export. The sql file is downloaded from the provided URL and saved as a blob in Azure Blob Storage.
+##### Azure Function App
 
-The Logic App invokes a Python-based Azure Function to decrypt and extract the password-protected ZIP archive, as this functionality is not natively supported by Logic Apps.
+A system-assigned managed identity is enabled on the Function App and granted the appropriate Azure RBAC permissions to access Azure Blob Storage and its containers without requiring storage account keys (roles: Storage Blob Data Contributor and Storage Blob Data Reader were assigned to the Azure Function App's system assigned identity)
 
-**Note:** The scheduled trigger and ZIP file retrieval could also have been implemented using Azure Functions. However, Azure Logic Apps was chosen because its visual workflow designer makes the process easier to understand and communicate to non-technical stakeholders.
+Azure Key Vault was used to securely store the external API's OAuth 2.0 client ID, client secret and refresh token. The Function App retrieves these credentials from Key Vault to request a new access token and a new refresh token from the OAuth token endpoint. The access token is then used to authenticate requests to the reporting API, while the replacement refresh token is stored in a Key Vault for subsequent token refresh requests.
 
-The production workflow used Azure Logic Apps to schedule and orchestrate API requests and data retrieval. For the portfolio implementation, this functionality was moved to Azure Functions to minimise the number of Azure resources required. A system-assigned managed identity was enabled on the Function App and granted the appropriate Azure RBAC permissions to access Azure Blob Storage and its containers without requiring storage account keys.
+The legal reporting endpoint response structure is defined: 
 
-Azure Key Vault was used to securely store the external API's OAuth 2.0 client ID, client secret and refresh token. The Function App retrieves these credentials from Key Vault to request a new access token from the OAuth token endpoint. The access token is then used to authenticate requests to the reporting API, while the replacement refresh token is stored in Key Vault for subsequent executions.
+```
+{
+    "access_token": "eyJ0eXAiOiJKV1Qi...",
+    "token_type": "bearer",
+    "expires_in": 28800,
+    "api_endpoint": "https://<legalplatform>.com/api/",
+    "orgkey": "legalfirm",
+    "refresh_token": "OWFjYTExZDk1OW..."
+}
+```
 
-Azure role-based access control (Azure RBAC) was configured to grant the Logic App's managed identity permission to access the required containers in Azure Blob Storage.
+The legal practice management platform (third party api provider) recommends using the api_endpoint returned rather than using the endpoint hard coded in the Azure Function App's environment variables. 
 
 To upload the file into an Azure Blob Storage container, the official azure-storage-blob SDK was used. To install the required package: 
 `pip install azure-storage-blob azure-identity`
 
 The storage blob contributor role was assigned to the Azure function app's system defined identity. 
 
+##### Logic App workflow
+
+The Azure Logic App workflow uses a **Recurrence trigger** to execute every 24 hours. It retrieves the OAuth 2.0 credentials, including the client ID, client secret and refresh token, from the Azure Key Vault.
+
+These credentials are used to request a new access token from the API's OAuth token endpoint. The Logic App then sends an authenticated HTTP request to the Legal Reporting API endpoint, including the access token in the Authorization header.
+
+The Reporting API returns a json response containing a download URL for the generated SQL data export. 
+
+The Logic App invokes a Python-based Azure Function to decrypt and extract the password-protected ZIP archive, as this functionality is not natively supported by Logic Apps.
+
+The sql file is downloaded from the provided URL and saved as a blob in Azure Blob Storage.
+
+Azure role-based access control (Azure RBAC) was configured, assigning the following roles: Storage Blob Data Contributor and Storage Blob Data Reader to the Logic App's managed identity allowing permission to read and write to the required containers in Azure Blob Storage. 
+
 # Testing and validation
 
 # Technical decisions
+
 Used Logic App to make a request 
+
 # Reproduction instructions
