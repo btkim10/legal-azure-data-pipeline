@@ -28,7 +28,7 @@ The primary deliverable is an automated data ingestion and processing pipeline, 
 
 > [!NOTE]
 >
-> The production workflow used Azure Logic Apps to schedule and orchestrate API requests and data retrieval (see the paragraph below underneath the heading "Logic App"). For the portfolio implementation, this functionality was moved to Azure Functions to minimise the number of Azure resources required. 
+> The production workflow used Azure Logic Apps to schedule and orchestrate API requests and data retrieval (see the paragraph below underneath the heading "Logic App"). This github repo combines the functionality into an Azure Function to minimise the number of Azure resources required. 
 
 ##### Azure Function App
 The Function App's system assigned managed identity is granted the appropriate Azure RBAC permissions to access Azure Blob Storage and its containers. The roles are Storage Blob Data Contributor and Storage Blob Data Reader were assigned to the Azure Function App's system assigned identity).
