@@ -24,7 +24,7 @@ The primary deliverable is an automated data ingestion and processing pipeline, 
 ![Azure Data Pipeline](docs/images/Data%20Factory%20Pipeline%20Diagram.png)
 
 
-> There were two diagrams: one for the data pipeline used for production and the other for the github repo
+> The diagram of the data pipeline used in production is under the title "The logic app workflow"
 >
 > 
 
@@ -60,6 +60,7 @@ This repository contains only synthetic data, sanitized API endpoints and creden
 The production workflow used Azure Logic Apps to schedule and orchestrate API requests and data retrieval (see the paragraph below underneath the heading "Logic App"). This github repo combines the functionality into an Azure Function to minimise the number of Azure resources required. 
 
 # The Logic App Workflow: 
+![Azure Data Pipeline](docs/images/Data%20Factory%20Pipeline%20Diagram.png)
 The Azure Logic App workflow uses a **Recurrence trigger** which executes every 24 hours. It retrieves the OAuth 2.0 credentials, including the client ID, client secret and refresh token, from the Azure Key Vault.
 
 These credentials are used to request a new access token from the API's OAuth token endpoint. The Logic App then sends an authenticated HTTP request to the Legal Reporting API endpoint, including the access token in the Authorization header.
