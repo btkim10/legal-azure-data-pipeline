@@ -42,7 +42,7 @@ The legal reporting endpoint response structure is defined:
     "access_token": "eyJ0eXAiOiJKV1Qi...",
     "token_type": "bearer",
     "expires_in": 28800,
-    "api_endpoint": "https://<legalplatform>.com/api/",
+    "api_endpoint": "https://example.com/api/",
     "orgkey": "legalfirm",
     "refresh_token": "OWFjYTExZDk1OW..."
 }
