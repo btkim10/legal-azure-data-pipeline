@@ -6,7 +6,7 @@ Designing and implementing an automated data engineering pipeline for ingesting 
 
 Automate the process of extracting a password protected zip folder and store the file in a data lake, reconstruct the tables in a staging database and create a linked service to Databricks for cleaning and preparing data using a Medallion Architecture.
 
-This repository contains only synthetic sanitized legal and financial data to simulate the structure and processing requirements of a reporting export without exposing confidential company data.
+This repository contains only synthetic sanitized data, API endpoints and credentials to simulate the structure and processing requirements of a reporting export without exposing confidential data.
 
 # Engineering Problem
 
