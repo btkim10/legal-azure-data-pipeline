@@ -31,10 +31,9 @@ The primary deliverable is an automated data ingestion and processing pipeline, 
 > The production workflow used Azure Logic Apps to schedule and orchestrate API requests and data retrieval (see the paragraph below underneath the heading "Logic App"). For the portfolio implementation, this functionality was moved to Azure Functions to minimise the number of Azure resources required. 
 
 ##### Azure Function App
+The Function App's system assigned managed identity is granted the appropriate Azure RBAC permissions to access Azure Blob Storage and its containers. The roles are Storage Blob Data Contributor and Storage Blob Data Reader were assigned to the Azure Function App's system assigned identity).
 
-A system-assigned managed identity is enabled on the Function App and granted the appropriate Azure RBAC permissions to access Azure Blob Storage and its containers without requiring storage account keys (roles: Storage Blob Data Contributor and Storage Blob Data Reader were assigned to the Azure Function App's system assigned identity)
-
-Azure Key Vault was used to securely store the external API's OAuth 2.0 client ID, client secret and refresh token. The Function App retrieves these credentials from Key Vault to request a new access token and a new refresh token from the OAuth token endpoint. The access token is then used to authenticate requests to the reporting API, while the replacement refresh token is stored in a Key Vault for subsequent token refresh requests.
+The Azure Key Vault is used to store the external API's OAuth 2.0 client id, client secret and refresh token. These credentials are retrieved from the vault to request a new access token and a new refresh token from the OAuth token endpoint. The access token is used to authenticate the requests to the reporting API, while the replacement refresh token is stored in a Key Vault for subsequent token refresh requests. 
 
 The legal reporting endpoint response structure is defined: 
 
@@ -48,7 +47,6 @@ The legal reporting endpoint response structure is defined:
     "refresh_token": "OWFjYTExZDk1OW..."
 }
 ```
-
 The legal practice management platform (third party api provider) recommends using the api_endpoint returned rather than using the endpoint hard coded in the Azure Function App's environment variables. 
 
 To upload the file into an Azure Blob Storage container, the official azure-storage-blob SDK was used. 
