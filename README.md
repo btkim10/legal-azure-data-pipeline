@@ -21,7 +21,7 @@ The objective is to create a repeatable process automating file ingestion/extrac
 The primary deliverable is an automated data ingestion and processing pipeline, supported by infrastructure definitions, Python scripts, SQL code, synthetic test data and technical documentation.
 
 # Architecture
-![Azure Data Pipeline](docs/images/Data%20Factory%20Pipeline%20Diagram.png)
+
 ![Azure Data Pipeline](docs/images/Data%20Factory%20Pipeline%20Diagram%202.png)
 
 > The diagram of the data pipeline used in production is under "The logic app workflow" below.
@@ -58,7 +58,7 @@ This repository contains only synthetic data, sanitized API endpoints and creden
 The production workflow used Azure Logic Apps to schedule and orchestrate API requests and data retrieval (see the paragraph below underneath the heading "Logic App"). This github repo combines the functionality into an Azure Function to minimise the number of Azure resources required. 
 
 # The Logic App Workflow: 
-![Azure Data Pipeline](docs/images/Data%20Pipeline%Diagram%202.png)
+![Azure Data Pipeline](docs/images/Data%20Factory%20Pipeline%20Diagram.png)
 
 The Azure Logic App workflow uses a **Recurrence trigger** which executes every 24 hours. It retrieves the OAuth 2.0 credentials, including the client ID, client secret and refresh token, from the Azure Key Vault.
 
