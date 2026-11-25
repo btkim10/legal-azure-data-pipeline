@@ -57,7 +57,7 @@ The storage blob contributor role was assigned to the Azure function app's syste
 
 ##### Logic App workflow
 
-The Azure Logic App workflow uses a **Recurrence trigger** to execute every 24 hours. It retrieves the OAuth 2.0 credentials, including the client ID, client secret and refresh token, from the Azure Key Vault.
+The Azure Logic App workflow uses a **Recurrence trigger** which executes every 24 hours. It retrieves the OAuth 2.0 credentials, including the client ID, client secret and refresh token, from the Azure Key Vault.
 
 These credentials are used to request a new access token from the API's OAuth token endpoint. The Logic App then sends an authenticated HTTP request to the Legal Reporting API endpoint, including the access token in the Authorization header.
 
@@ -67,7 +67,7 @@ The Logic App invokes a Python-based Azure Function to decrypt and extract the p
 
 The sql file is downloaded from the provided URL and saved as a blob in Azure Blob Storage.
 
-Azure role-based access control (Azure RBAC) was configured, assigning the following roles: Storage Blob Data Contributor and Storage Blob Data Reader to the Logic App's managed identity allowing permission to read and write to the required containers in Azure Blob Storage. 
+Azure role-based access control (Azure RBAC) was configured with the role of Storage Blob Data Contributor and Storage Blob Data Reader to the Logic App's managed identity allowing permission to read and write to the required containers in Azure Blob Storage. 
 
 # Testing and validation
 
