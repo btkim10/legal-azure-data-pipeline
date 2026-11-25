@@ -24,7 +24,7 @@ The primary deliverable is an automated data ingestion and processing pipeline, 
 
 ![Azure Data Pipeline](docs/images/Data%20Factory%20Pipeline%20Diagram%202.png)
 
-> The diagram of the data pipeline used in production is under "The logic app workflow" below.
+> The architecture used in production incorporated Logic Apps. See "The logic app workflow" below.
 
 ##### Azure Function App
 The Function App's system assigned managed identity is granted the appropriate Azure RBAC permissions to access Azure Blob Storage and its containers. The roles are Storage Blob Data Contributor and Storage Blob Data Reader were assigned to the Azure Function App's system assigned identity).
