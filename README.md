@@ -22,6 +22,7 @@ The primary deliverable is an automated data ingestion and processing pipeline, 
 
 # Architecture
 ![Azure Data Pipeline](docs/images/Data%20Factory%20Pipeline%20Diagram.png)
+![Azure Data Pipeline](docs/images/Data%20Factory%20Pipeline%20Diagram%202.png)
 
 > The diagram of the data pipeline used in production is under "The logic app workflow" below.
 
