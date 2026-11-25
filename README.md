@@ -6,8 +6,6 @@ Designing and implementing an automated data engineering pipeline for ingesting 
 
 Automate the process of extracting a password protected zip folder and store the file in a data lake, reconstruct the tables in a staging database and create a linked service to Databricks for cleaning and preparing data using a Medallion Architecture.
 
-This repository contains only synthetic sanitized data, API endpoints and credentials to simulate the structure and processing requirements of a reporting export without exposing confidential data.
-
 # Engineering Problem
 
 The legal management system delivers reporting data as a SQL script containing table definitions and data insertion statements. The problem is that although the SQL file contains structured relational information, it is just a raw static sql file and it cannot be directly queried. 
@@ -28,7 +26,7 @@ The primary deliverable is an automated data ingestion and processing pipeline, 
 
 > [!NOTE]
 >
-> The production workflow used Azure Logic Apps to schedule and orchestrate API requests and data retrieval (see the paragraph below underneath the heading "Logic App"). This github repo combines the functionality into an Azure Function to minimise the number of Azure resources required. 
+> 
 
 ##### Azure Function App
 The Function App's system assigned managed identity is granted the appropriate Azure RBAC permissions to access Azure Blob Storage and its containers. The roles are Storage Blob Data Contributor and Storage Blob Data Reader were assigned to the Azure Function App's system assigned identity).
@@ -50,13 +48,18 @@ The legal reporting endpoint response structure is defined:
 The legal practice management platform (third party api provider) recommends using the api_endpoint returned rather than using the endpoint hard coded in the Azure Function App's environment variables. 
 
 To upload the file into an Azure Blob Storage container, the official azure-storage-blob SDK was used. 
+
 To install the required package: 
 `pip install azure-storage-blob azure-identity`
 
-The storage blob contributor role was assigned to the Azure function app's system defined identity. 
+# Sanitization and Sample Output
+Note: 
+This repository contains only synthetic data, sanitized API endpoints and credentials to simulate the structure and processing requirements of a reporting export.
 
-##### Logic App workflow
+# Technical decisions
+The production workflow used Azure Logic Apps to schedule and orchestrate API requests and data retrieval (see the paragraph below underneath the heading "Logic App"). This github repo combines the functionality into an Azure Function to minimise the number of Azure resources required. 
 
+# The Logic App Workflow: 
 The Azure Logic App workflow uses a **Recurrence trigger** which executes every 24 hours. It retrieves the OAuth 2.0 credentials, including the client ID, client secret and refresh token, from the Azure Key Vault.
 
 These credentials are used to request a new access token from the API's OAuth token endpoint. The Logic App then sends an authenticated HTTP request to the Legal Reporting API endpoint, including the access token in the Authorization header.
@@ -69,10 +72,19 @@ The sql file is downloaded from the provided URL and saved as a blob in Azure Bl
 
 Azure role-based access control (Azure RBAC) was configured with the role of Storage Blob Data Contributor and Storage Blob Data Reader to the Logic App's managed identity allowing permission to read and write to the required containers in Azure Blob Storage. 
 
-# Testing and validation
+# Environment Configurations
+The following environment variables are saved in Azure Portal in the Azure Function App and Key Vault resources. 
 
-# Technical decisions
+| Variable      | Description                                 |
+| ------------- | ------------------------------------------- |
+| KEY_VAULT_URL | The URL to Azure key vault                  |
+| REDIRECT_URI  | The redirect URI for token refresh requests |
 
-Used Logic App to make a request 
+Key Vault configuration
+| Variable Name | Description                                                  |
+| ------------- | ------------------------------------------------------------ |
+| clientid      | Client id sent to request for a new access tokenOauth token endpoint |
+| clientsecret  | Client secret authenticating the request for a new access token and refresh token from the Oauth token endpoint |
+| refresh token | Refresh token returned by the endpoint                       |
 
-# Reproduction instructions
+The refresh token is store in the Azure vault. 
