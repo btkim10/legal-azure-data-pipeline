@@ -24,7 +24,7 @@ The primary deliverable is an automated data ingestion and processing pipeline, 
 ![Azure Data Pipeline](docs/images/Data%20Factory%20Pipeline%20Diagram.png)
 
 
-> [!NOTE]
+> There were two diagrams: one for the data pipeline used for production and the other for the github repo
 >
 > 
 
