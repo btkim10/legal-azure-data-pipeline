@@ -88,3 +88,6 @@ Key Vault configuration
 | refresh token | Refresh token returned by the endpoint                       |
 
 The refresh token is store in the Azure vault. 
+
+# Considerations
+Validation of file paths to prevent unsafe zip entry paths and prevention of decompression bombs by bounding memory usage
