@@ -62,7 +62,8 @@ This repository contains only synthetic data, sanitized API endpoints and creden
 The production workflow used Azure Logic Apps to schedule and orchestrate API requests and data retrieval (see the paragraph below underneath the heading "Logic App"). This github repo combines the functionality into an Azure Function to minimise the number of Azure resources required. 
 
 # The Logic App Workflow: 
-![Azure Data Pipeline](docs/images/Data%20Factory%20Pipeline%20Diagram.png)
+![Azure Data Pipeline Logic App](docs/images/architecture_diagram_logic_app.png)
+
 
 The Azure Logic App workflow uses a **Recurrence trigger** which executes every 24 hours. It retrieves the OAuth 2.0 credentials, including the client ID, client secret and refresh token, from the Azure Key Vault.
 
