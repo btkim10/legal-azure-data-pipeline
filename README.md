@@ -33,6 +33,7 @@ The primary deliverable is an automated data ingestion and processing pipeline, 
 ##### Azure Function App
 The Function App's system assigned managed identity is granted the appropriate Azure RBAC permissions to access Azure Blob Storage and its containers. The roles are Storage Blob Data Contributor and Storage Blob Data Reader were assigned to the Azure Function App's system assigned identity).
 
+# 
 The Azure Key Vault is used to store the external API's OAuth 2.0 client id, client secret and refresh token. These credentials are retrieved from the vault to request a new access token and a new refresh token from the OAuth token endpoint. The access token is used to authenticate the requests to the reporting API, while the replacement refresh token is stored in a Key Vault for subsequent token refresh requests. 
 
 The legal reporting endpoint response structure is defined: 
@@ -77,22 +78,25 @@ The sql file is downloaded from the provided URL and saved as a blob in Azure Bl
 
 Azure role-based access control (Azure RBAC) was configured with the role of Storage Blob Data Contributor and Storage Blob Data Reader to the Logic App's managed identity allowing permission to read and write to the required containers in Azure Blob Storage. 
 
-# Environment Configurations
-The following environment variables are saved in Azure Portal in the Azure Function App and Key Vault resources. 
+## Configuraton
+The environment variables for the Azure Function App. 
+## Environment Configurations
+| Variable             | Description                                 |
+| ---------------------| ------------------------------------------- |
+| KEY_VAULT_URL        | The URL to Azure key vault                  |
+| REDIRECT_URI         | The redirect URI for token refresh requests |
+| STORAGE_ACCOUNT_NAME | The name of the blob storage                |
+| BLOB_CONTAINER_NAME  | The name of the container                   |
+| ZIP_FILE_NAME        | The name of the zip file                    |
 
-| Variable      | Description                                 |
-| ------------- | ------------------------------------------- |
-| KEY_VAULT_URL | The URL to Azure key vault                  |
-| REDIRECT_URI  | The redirect URI for token refresh requests |
+## Key Vault Secrets
+The client secret, id and refresh tokens are stored in the Azure Key Vault for authentication and rotation of OAuth tokens via Managed Identity:
 
-Key Vault configuration
-| Variable Name | Description                                                  |
-| ------------- | ------------------------------------------------------------ |
-| clientid      | Client id sent to request for a new access tokenOauth token endpoint |
-| clientsecret  | Client secret authenticating the request for a new access token and refresh token from the Oauth token endpoint |
-| refresh token | Refresh token returned by the endpoint                       |
-
-The refresh token is store in the Azure vault. 
+| Variable Name | Description                                                                                               |
+| ------------- | ----------------------------------------------------------------------------------------------------------|
+| clientid      | Client id sent to request for a new access tokenOauth token endpoint                                      |
+| clientsecret  | Client secret authenticating the new access token and refresh token request from the Oauth token endpoint |
+| refresh token | Refresh token returned by the endpoint                                                                    |
 
 # Considerations
 Validation of file paths to prevent unsafe zip entry paths and prevention of decompression bombs by bounding memory usage
