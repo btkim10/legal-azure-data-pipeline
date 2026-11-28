@@ -97,6 +97,7 @@ The client secret, id and refresh tokens are stored in the Azure Key Vault for a
 | clientid      | Client id sent to request for a new access tokenOauth token endpoint                                      |
 | clientsecret  | Client secret authenticating the new access token and refresh token request from the Oauth token endpoint |
 | refresh token | Refresh token returned by the endpoint                                                                    |
+| zip-password  | The password of the zip file                                                                              |                                 
 
 # Considerations
 Validation of file paths to prevent unsafe zip entry paths and prevention of decompression bombs by bounding memory usage
