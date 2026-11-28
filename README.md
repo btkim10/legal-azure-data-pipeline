@@ -28,6 +28,7 @@ The primary deliverable is an automated data ingestion and processing pipeline, 
 
 # Data Factory Pipeline
 ![architecture_diagram](docs/images/data_ingestion.png)
+> The pipeline JSON definition is available in adf/ingest_pipeline.json
 
 ##### Azure Function App
 The Function App's system assigned managed identity is granted the appropriate Azure RBAC permissions to access Azure Blob Storage and its containers. The roles are Storage Blob Data Contributor and Storage Blob Data Reader were assigned to the Azure Function App's system assigned identity).
