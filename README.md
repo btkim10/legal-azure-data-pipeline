@@ -22,7 +22,7 @@ The primary deliverable is an automated data ingestion and processing pipeline, 
 
 # Architecture
 
-![Azure Data Pipeline](docs/images/Data%20Factory%20Pipeline%20Diagram%202.png)
+![Azure Data Pipeline](docs/images/architecture_diagram.png)
 
 > The architecture used in production incorporated Logic Apps. See "The logic app workflow" below.
 
