@@ -97,7 +97,17 @@ The client secret, id and refresh tokens are stored in the Azure Key Vault for a
 | clientid      | Client id sent to request for a new access tokenOauth token endpoint                                      |
 | clientsecret  | Client secret authenticating the new access token and refresh token request from the Oauth token endpoint |
 | refresh token | Refresh token returned by the endpoint                                                                    |
-| zip-password  | The password of the zip file                                                                              |                                 
+| zip-password  | The password of the zip file                                                                              |
 
 # Considerations
 Validation of file paths to prevent unsafe zip entry paths and prevention of decompression bombs by bounding memory usage
+
+# DATA GOVERNANCE
+Unity Catalogue is the centralized data governance and metadata management service used. 
+It connects databricks to the external cloud storage object, by acting as a bridge to the External Location. The storage credentials are defined by Unity Catalogue's securable object which allows for an Azure managed identity's authenticated access on behalf of a Databrick user.
+
+The External Location defining the path to the external storage is configured by entering the relevant blog storage account details and the storage container name: abfss://<container_name>@<blob_storage_account_name>.dfs.core.windows.net/
+
+
+
+
