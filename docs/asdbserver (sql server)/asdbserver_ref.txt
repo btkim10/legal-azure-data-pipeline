@@ -1,0 +1,26 @@
+{
+    "kind": "v12.0",
+    "properties": {
+        "administratorLogin": "tonikim",
+        "version": "12.0",
+        "state": "Ready",
+        "fullyQualifiedDomainName": "asdbserver.database.windows.net",
+        "privateEndpointConnections": [],
+        "minimalTlsVersion": "1.2",
+        "publicNetworkAccess": "Enabled",
+        "administrators": {
+            "administratorType": "ActiveDirectory",
+            "principalType": "User",
+            "login": "toni.kim@velocitylegal.com.au",
+            "sid": "dc6de6f2-7662-44f8-8f83-915c49b2c379",
+            "tenantId": "995387a8-57dc-4ab9-b0e7-4b7d49f6ebee",
+            "azureADOnlyAuthentication": false
+        },
+        "restrictOutboundNetworkAccess": "Disabled"
+    },
+    "location": "australiaeast",
+    "tags": {},
+    "id": "/subscriptions/527ec84c-2bce-4782-99db-38b766dc34be/resourceGroups/ASDB1/providers/Microsoft.Sql/servers/asdbserver",
+    "name": "asdbserver",
+    "type": "Microsoft.Sql/servers"
+}

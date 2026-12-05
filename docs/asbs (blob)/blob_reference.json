@@ -1,0 +1,64 @@
+{
+    "sku": {
+        "name": "Standard_ZRS",
+        "tier": "Standard"
+    },
+    "kind": "StorageV2",
+    "id": "/subscriptions/527ec84c-2bce-4782-99db-38b766dc34be/resourceGroups/ASDB1/providers/Microsoft.Storage/storageAccounts/asbs",
+    "name": "asbs",
+    "type": "Microsoft.Storage/storageAccounts",
+    "location": "australiaeast",
+    "tags": {},
+    "properties": {
+        "dnsEndpointType": "Standard",
+        "defaultToOAuthAuthentication": false,
+        "publicNetworkAccess": "Enabled",
+        "keyCreationTime": {
+            "key1": "2026-11-11T00:25:37.5424161Z",
+            "key2": "2026-11-09T00:41:15.5632994Z"
+        },
+        "allowCrossTenantReplication": false,
+        "privateEndpointConnections": [],
+        "isSftpEnabled": false,
+        "minimumTlsVersion": "TLS1_2",
+        "allowBlobPublicAccess": false,
+        "allowSharedKeyAccess": true,
+        "isHnsEnabled": true,
+        "networkAcls": {
+            "bypass": "AzureServices",
+            "virtualNetworkRules": [],
+            "ipRules": [],
+            "defaultAction": "Allow"
+        },
+        "supportsHttpsTrafficOnly": true,
+        "encryption": {
+            "requireInfrastructureEncryption": false,
+            "services": {
+                "file": {
+                    "keyType": "Account",
+                    "enabled": true,
+                    "lastEnabledTime": "2026-11-09T00:41:15.5745302Z"
+                },
+                "blob": {
+                    "keyType": "Account",
+                    "enabled": true,
+                    "lastEnabledTime": "2026-11-09T00:41:15.5745302Z"
+                }
+            },
+            "keySource": "Microsoft.Storage"
+        },
+        "accessTier": "Hot",
+        "provisioningState": "Succeeded",
+        "creationTime": "2026-11-09T00:41:15.3879630Z",
+        "primaryEndpoints": {
+            "dfs": "https://asbs.dfs.core.windows.net/",
+            "web": "https://asbs.z8.web.core.windows.net/",
+            "blob": "https://asbs.blob.core.windows.net/",
+            "queue": "https://asbs.queue.core.windows.net/",
+            "table": "https://asbs.table.core.windows.net/",
+            "file": "https://asbs.file.core.windows.net/"
+        },
+        "primaryLocation": "australiaeast",
+        "statusOfPrimary": "available"
+    }
+}
