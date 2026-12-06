@@ -1,0 +1,13 @@
+{
+	"name": "AzureDatabricks1",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "AzureDatabricks",
+		"typeProperties": {
+			"domain": "https://adb-7405612220493636.16.azuredatabricks.net",
+			"authentication": "MSI",
+			"workspaceResourceId": "/subscriptions/49115fec-48d6-428f-a39e-0b6a1f240e9d/resourceGroups/LegalOpsDataProject/providers/Microsoft.Databricks/workspaces/lop_databricks"
+		}
+	}
+}
