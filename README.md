@@ -30,10 +30,19 @@ The primary deliverable is an automated data ingestion and processing pipeline, 
 ![architecture_diagram](docs/images/data_ingestion.png)
 > Azure Data Factory orchestrates both Azure functions sequentially import_zip --> decrypt.zip. See adf/ingest_pipeline.json for the exported json definition. 
 
-##### Azure Function App
-The Function App's system assigned managed identity is granted the appropriate Azure RBAC permissions to access Azure Blob Storage and its containers. The roles are Storage Blob Data Contributor and Storage Blob Data Reader were assigned to the Azure Function App's system assigned identity).
+Azure Data Factory handles the pipeline orchestration. The first activity triggers an Azure Function route that authenticates against the legal software's reporting endpoint to retrieve a JSON payload containing a temporary download URL, then executes a GET request to that URL to download the AES password-protected zip archive. The next route in the function app decrypts it in memory, and extracts the raw .sql database dump to a blob storage before the file is dropped into an Azure Data Lake Gen2 (ADLS Gen2). Azure Data Bricks handles the extraction, transformation and loading (ETL) of the data. 
 
-# 
+
+### Data Governance / Authentication
+Unity Catalogue is the centralized data governance and metadata management service used to connect Azure Databricks to the external cloud storage object (ADLS Gen2). In the Databricks workspace, the Azure Data Factory is registered as a Service Principal. In Azure Data Factory, the Databricks linked service is configured to authenticate using that System-Assigned Managed Identity giving authenticated access on behalf of a Databrick user. 
+
+The External Location defining the path to the external storage is configured by entering the relevant blog storage account details and the storage container name: abfss://<container_name>@<blob_storage_account_name>.dfs.core.windows.net/
+
+
+
+##### Azure Function App
+The Function App's system assigned managed identity is granted the appropriate Azure RBAC permissions to access Azure Blob Storage and its containers. The roles are Storage Blob Data Contributor and Storage Blob Data Reader were assigned to the Azure Function App's system assigned identity.
+
 The Azure Key Vault is used to store the external API's OAuth 2.0 client id, client secret and refresh token. These credentials are retrieved from the vault to request a new access token and a new refresh token from the OAuth token endpoint. The access token is used to authenticate the requests to the reporting API, while the replacement refresh token is stored in a Key Vault for subsequent token refresh requests. 
 
 The legal reporting endpoint response structure is defined: 
@@ -55,28 +64,6 @@ To upload the file into an Azure Blob Storage container, the official azure-stor
 To install the required package: 
 `pip install azure-storage-blob azure-identity`
 
-# Sanitization and Sample Output
-Note: 
-This repository contains only synthetic data, sanitized API endpoints and credentials to simulate the structure and processing requirements of a reporting export.
-
-# Technical decisions
-The production workflow used Azure Logic Apps to schedule and orchestrate API requests and data retrieval (see the paragraph below underneath the heading "Logic App"). This github repo combines the functionality into an Azure Function to minimise the number of Azure resources required. 
-
-# The Logic App Workflow: 
-![Azure Data Pipeline Logic App](docs/images/architecture_diagram_logic_app.png)
-
-
-The Azure Logic App workflow uses a **Recurrence trigger** which executes every 24 hours. It retrieves the OAuth 2.0 credentials, including the client ID, client secret and refresh token, from the Azure Key Vault.
-
-These credentials are used to request a new access token from the API's OAuth token endpoint. The Logic App then sends an authenticated HTTP request to the Legal Reporting API endpoint, including the access token in the Authorization header.
-
-The Reporting API returns a json response containing a download URL for the generated SQL data export. 
-
-The Logic App invokes a Python-based Azure Function to decrypt and extract the password-protected ZIP archive, as this functionality is not natively supported by Logic Apps.
-
-The sql file is downloaded from the provided URL and saved as a blob in Azure Blob Storage.
-
-Azure role-based access control (Azure RBAC) was configured with the role of Storage Blob Data Contributor and Storage Blob Data Reader to the Logic App's managed identity allowing permission to read and write to the required containers in Azure Blob Storage. 
 
 ## Configuraton
 The environment variables for the Azure Function App. 
@@ -103,11 +90,33 @@ The client secret, id and refresh tokens are stored in the Azure Key Vault for a
 Validation of file paths to prevent unsafe zip entry paths and prevention of decompression bombs by bounding memory usage
 
 # Data Governance
-Unity Catalogue is the centralized data governance and metadata management service used. 
-It connects databricks to the external cloud storage object, by acting as a bridge to the External Location. The storage credentials are defined by Unity Catalogue's securable object which allows for an Azure managed identity's authenticated access on behalf of a Databrick user.
 
-The External Location defining the path to the external storage is configured by entering the relevant blog storage account details and the storage container name: abfss://<container_name>@<blob_storage_account_name>.dfs.core.windows.net/
 
+
+
+# Sanitization and Sample Output
+Note: 
+This repository contains only synthetic data, sanitized API endpoints and credentials to simulate the structure and processing requirements of a reporting export.
+
+# Technical decisions
+The production workflow used Azure Logic Apps to schedule and orchestrate API requests and data retrieval (see the paragraph below underneath the heading "Logic App"). This github repo combines the functionality into an Azure Function to minimise the number of Azure resources required. 
+
+*** Note: The legal software's standard REST API endpoints provides pre-calculated JSON payloads with hidden calculations. For full visibility of the data and flexibility to write business logic a request is made to the reporting endpoint which returns a JSON pointer containing a temporary pre-signed URL which contains the complete raw .sql dump packaged insided a password protected zip archive.
+
+# The Logic App Workflow: 
+![Azure Data Pipeline Logic App](docs/images/architecture_diagram_logic_app.png)
+
+The Azure Logic App workflow uses a **Recurrence trigger** which executes every 24 hours. It retrieves the OAuth 2.0 credentials, including the client ID, client secret and refresh token, from the Azure Key Vault.
+
+These credentials are used to request a new access token from the API's OAuth token endpoint. The Logic App then sends an authenticated HTTP request to the Legal Reporting API endpoint, including the access token in the Authorization header.
+
+The Reporting API returns a json response containing a download URL for the generated SQL data export. 
+
+The Logic App invokes a Python-based Azure Function to decrypt and extract the password-protected ZIP archive, as this functionality is not natively supported by Logic Apps.
+
+The sql file is downloaded from the provided URL and saved as a blob in Azure Blob Storage.
+
+Azure role-based access control (Azure RBAC) was configured with the role of Storage Blob Data Contributor and Storage Blob Data Reader to the Logic App's managed identity allowing permission to read and write to the required containers in Azure Blob Storage. 
 
 
 

@@ -7,5 +7,4 @@ sql/
 synthetic-data/
 azure-functions/.vscode/
 azure-functions/func-zip-extract/
-adf/
 docs/
