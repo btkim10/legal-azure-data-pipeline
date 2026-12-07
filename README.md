@@ -32,6 +32,7 @@ The primary deliverable is an automated data ingestion and processing pipeline, 
 
 Azure Data Factory handles the pipeline orchestration. The first activity triggers an Azure Function route that authenticates against the legal software's reporting endpoint to retrieve a JSON payload containing a temporary download URL, then executes a GET request to that URL to download the AES password-protected zip archive. The next route in the function app decrypts it in memory, and extracts the raw .sql database dump to a blob storage before the file is dropped into an Azure Data Lake Gen2 (ADLS Gen2). Azure Data Bricks handles the extraction, transformation and loading (ETL) of the data. 
 
+![architecture_diagram](docs/images/copy_databricksjob.png)
 
 ### Data Governance / Authentication
 Unity Catalogue is the centralized data governance and metadata management service used to connect Azure Databricks to the external cloud storage object (ADLS Gen2). In the Databricks workspace, the Azure Data Factory is registered as a Service Principal. In Azure Data Factory, the Databricks linked service is configured to authenticate using that System-Assigned Managed Identity giving authenticated access on behalf of a Databrick user. 
