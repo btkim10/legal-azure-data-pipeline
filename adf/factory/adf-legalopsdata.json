@@ -1,0 +1,16 @@
+{
+	"name": "adf-legalopsdata",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "australiaeast",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "9a7c9304-2500-4c97-a3d7-30aa2b4b77dd",
+		"tenantId": "eb289054-4e14-413d-aa94-29541e501935"
+	}
+}
