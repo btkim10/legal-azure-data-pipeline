@@ -17,7 +17,6 @@ Manually downloading and extracting these reports is repetitive and make data in
 The objective is to create a repeatable process automating file ingestion/extraction via a scheduled trigger and reconstruct relational tables in an Azure SQL database. The data will then be cleaned and transformed for analysis. 
 
 # Project Deliverable
-
 The primary deliverable is an automated data ingestion and processing pipeline, supported by infrastructure definitions, Python scripts, SQL code, synthetic test data and technical documentation.
 
 # Architecture
@@ -31,11 +30,10 @@ The primary deliverable is an automated data ingestion and processing pipeline, 
 > Azure Data Factory handles the pipeline orchestration. The first activity triggers an Azure Function route that authenticates against the legal software's reporting endpoint to retrieve a JSON payload containing a temporary download URL, then executes a GET request to that URL to download the AES password-protected zip archive. The next route in the function app decrypts it in memory, and extracts the raw .sql database dump to a blob storage before the file is dropped into an Azure Data Lake Gen2 (ADLS Gen2). See adf/ingest_pipeline.json for the exported json definition. Azure Data Bricks handles the extraction, transformation and loading (ETL) of the data.
 
 ### Data Governance / Authentication
-Unity Catalogue is the centralized data governance and metadata management service used to connect Azure Databricks to the external cloud storage object (ADLS Gen2). In the Databricks workspace, the Azure Data Factory is registered as a Service Principal. In Azure Data Factory, the Databricks linked service is configured to authenticate using that System-Assigned Managed Identity giving authenticated access on behalf of a Databrick user. 
+Unity Catalogue is the centralized data governance and metadata management service governs access to Azure Databricks to the external cloud storage object (ADLS Gen2). 
+Azure Data Factory is enabled a System-Managed identity (Enterprise Application) which is registered as a Service Principal in the Databricks workspace, and the ADF's linked service to Databricks is configured to authenticate using ADF's System-Managed identity. This provides the ADF with authenticated access to Azure Databricks.
 
-The External Location defining the path to the external storage is configured by entering the relevant blog storage account details and the storage container name: abfss://<container_name>@<blob_storage_account_name>.dfs.core.windows.net/
-
-
+The External Location defining the path to the external storage is configured by entering the relevant blob storage account details and the storage container name: abfss://<container_name>@<blob_storage_account_name>.dfs.core.windows.net/
 
 ##### Azure Function App
 The Function App's system assigned managed identity is granted the appropriate Azure RBAC permissions to access Azure Blob Storage and its containers. The roles are Storage Blob Data Contributor and Storage Blob Data Reader were assigned to the Azure Function App's system assigned identity.
@@ -60,7 +58,6 @@ To upload the file into an Azure Blob Storage container, the official azure-stor
 
 To install the required package: 
 `pip install azure-storage-blob azure-identity`
-
 
 ## Configuraton
 The environment variables for the Azure Function App. 
