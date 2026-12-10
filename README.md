@@ -27,7 +27,11 @@ The primary deliverable is an automated data ingestion and processing pipeline, 
 
 # Data Factory Pipeline
 ![data_factory](docs/images/data_factory_orchestration.png)
-> Azure Data Factory handles the pipeline orchestration. The first activity triggers an Azure Function route that authenticates against the legal software's reporting endpoint to retrieve a JSON payload containing a temporary download URL, then executes a GET request to that URL to download the AES password-protected zip archive. The next route in the function app decrypts it in memory, and extracts the raw .sql database dump to a blob storage before the file is dropped into an Azure Data Lake Gen2 (ADLS Gen2). See adf/ingest_pipeline.json for the exported json definition. Azure Data Bricks handles the extraction, transformation and loading (ETL) of the data.
+> Azure Data Factory handles the pipeline orchestration. The first activity is an Azure Function route that authenticates against the legal software's reporting endpoint to retrieve a JSON payload containing a temporary download URL, then executes a GET request to that URL to download the AES password-protected zip archive. The next route in the function app decrypts it in memory, and extracts the raw .sql database dump to a blob storage before the file is dropped into an Azure Data Lake Gen2 (ADLS Gen2). See adf/ingest_pipeline.json for the exported json definition. Azure Data Bricks handles the extraction, transformation and loading (ETL) of the data.
+
+### Schedule and Event driven pipeline
+![data_factory](docs/images/medallion_etl.png)
+The Azure function is scheduled to run every night at 11:59pm, resulting in the arrival of the raw sql file in the ADLS Gen2 which triggers the Databricks Medallion pipeline without manual intervention.
 
 ### Data Governance / Authentication
 Unity Catalogue is the centralized data governance and metadata management service within Azure Databricks governing access to the external cloud storage object (ADLS Gen2) through Storage Credentials and External Locations.
