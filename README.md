@@ -22,6 +22,7 @@ The primary deliverable is an automated data ingestion and processing pipeline, 
 # Architecture
 
 ![architecture_diagram](docs/images/architecture_diagram.png)
+```mermaid
 flowchart LR
     subgraph ADF["Azure Data Factory (Schedule Trigger)"]
         direction LR
@@ -40,6 +41,7 @@ flowchart LR
     end
 
     ADLS -->|"File Arrival Trigger"| B
+```
 > The architecture used in production incorporated Logic Apps. See "The logic app workflow" below.
 
 # Data Factory Pipeline
