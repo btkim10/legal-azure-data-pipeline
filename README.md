@@ -36,8 +36,8 @@ Azure Data Factory (ADF) is enabled a System-Managed identity (Enterprise Applic
 
 The External Location defining the path to the external storage is configured by entering the relevant blob storage account details and the storage container name: abfss://<container_name>@<blob_storage_account_name>.dfs.core.windows.net/
 
-##### Azure Function App
-The Function App's system assigned managed identity is granted the appropriate Azure RBAC permissions to access Azure Blob Storage and its containers. The roles are Storage Blob Data Contributor and Storage Blob Data Reader were assigned to the Azure Function App's system assigned identity.
+##### Azure Functions
+Azure Function App's system assigned managed identity is granted the appropriate Azure RBAC permissions to access Azure Blob Storage and its containers. The roles are Storage Blob Data Contributor and Storage Blob Data Reader were assigned to the Azure Function App's system assigned identity.
 
 The Azure Key Vault is used to store the external API's OAuth 2.0 client id, client secret and refresh token. These credentials are retrieved from the vault to request a new access token and a new refresh token from the OAuth token endpoint. The access token is used to authenticate the requests to the reporting API, while the replacement refresh token is stored in a Key Vault for subsequent token refresh requests. 
 
@@ -82,7 +82,7 @@ The client secret, id and refresh tokens are stored in the Azure Key Vault for a
 | zip-password  | The password of the zip file                                                                              |
 
 # Considerations
-Validation of file paths to prevent unsafe zip entry paths and prevention of decompression bombs by bounding memory usage
+Validation of file paths to prevent unsafe zip entry paths and prevention of decompression bombs by bounding memory usage.
 
 # Sanitization and Sample Output
 This repository contains only synthetic data, sanitized API endpoints and credentials to simulate the structure and processing requirements of a reporting export.
