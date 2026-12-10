@@ -1,7 +1,6 @@
 .venv/
 .vscode/
 azure-functions/
-databricks/
 infrastructure/
 sql/
 synthetic-data/
