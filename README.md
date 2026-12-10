@@ -22,7 +22,24 @@ The primary deliverable is an automated data ingestion and processing pipeline, 
 # Architecture
 
 ![architecture_diagram](docs/images/architecture_diagram.png)
+flowchart LR
+    subgraph ADF["Azure Data Factory (Schedule Trigger)"]
+        direction LR
+        F1["Azure Function<br/>import_zip"] --> F2["Azure Function<br/>decrypt_zip"]
+        F2 --> CP["Copy Activity<br/>Blob → ADLS Gen2"]
+    end
 
+    KV[("Azure Key Vault<br/>AES Passphrase")] -.->|"Managed Identity"| F2
+    BLOB[("Azure Blob Storage<br/>Encrypted .zip")] <--> F1
+    BLOB --> F2
+    CP --> ADLS[("ADLS Gen2<br/>extracted/*.sql")]
+
+    subgraph DBX["Azure Databricks (Unity Catalog)"]
+        direction LR
+        B["Bronze<br/>Raw Delta Tables"] --> S["Silver<br/>Cleansed & Typed"] --> G["Gold<br/>Billing & WIP KPIs"]
+    end
+
+    ADLS -->|"File Arrival Trigger"| B
 > The architecture used in production incorporated Logic Apps. See "The logic app workflow" below.
 
 # Data Factory Pipeline
@@ -96,7 +113,7 @@ The production workflow used Azure Logic Apps to schedule and orchestrate API re
 
 *** Note: The legal software's standard REST API endpoints provides pre-calculated JSON payloads with hidden calculations. For full visibility of the data and flexibility to write business logic a request is made to the reporting endpoint which returns a JSON pointer containing a temporary pre-signed URL which contains the complete raw .sql dump packaged insided a password protected zip archive.
 
-# The Logic App Workflow: 
+##### The Logic App Workflow: 
 ![Azure Data Pipeline Logic App](docs/images/architecture_diagram_logic_app.png)
 
 The Azure Logic App workflow uses a **Recurrence trigger** which executes every 24 hours. It retrieves the OAuth 2.0 credentials, including the client ID, client secret and refresh token, from the Azure Key Vault.
