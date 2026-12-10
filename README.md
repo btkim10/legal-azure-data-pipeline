@@ -30,8 +30,9 @@ The primary deliverable is an automated data ingestion and processing pipeline, 
 > Azure Data Factory handles the pipeline orchestration. The first activity triggers an Azure Function route that authenticates against the legal software's reporting endpoint to retrieve a JSON payload containing a temporary download URL, then executes a GET request to that URL to download the AES password-protected zip archive. The next route in the function app decrypts it in memory, and extracts the raw .sql database dump to a blob storage before the file is dropped into an Azure Data Lake Gen2 (ADLS Gen2). See adf/ingest_pipeline.json for the exported json definition. Azure Data Bricks handles the extraction, transformation and loading (ETL) of the data.
 
 ### Data Governance / Authentication
-Unity Catalogue is the centralized data governance and metadata management service governs access to Azure Databricks to the external cloud storage object (ADLS Gen2). 
-Azure Data Factory is enabled a System-Managed identity (Enterprise Application) which is registered as a Service Principal in the Databricks workspace, and the ADF's linked service to Databricks is configured to authenticate using ADF's System-Managed identity. This provides the ADF with authenticated access to Azure Databricks.
+Unity Catalogue is the centralized data governance and metadata management service within Azure Databricks governing access to the external cloud storage object (ADLS Gen2) through Storage Credentials and External Locations.
+
+Azure Data Factory (ADF) is enabled a System-Managed identity (Enterprise Application) which is registered as a Service Principal in the Databricks workspace, and the ADF's linked service to Databricks is configured to authenticate using ADF's System-Managed identity. This provides the ADF with authenticated access to Azure Databricks.
 
 The External Location defining the path to the external storage is configured by entering the relevant blob storage account details and the storage container name: abfss://<container_name>@<blob_storage_account_name>.dfs.core.windows.net/
 
@@ -83,13 +84,7 @@ The client secret, id and refresh tokens are stored in the Azure Key Vault for a
 # Considerations
 Validation of file paths to prevent unsafe zip entry paths and prevention of decompression bombs by bounding memory usage
 
-# Data Governance
-
-
-
-
 # Sanitization and Sample Output
-Note: 
 This repository contains only synthetic data, sanitized API endpoints and credentials to simulate the structure and processing requirements of a reporting export.
 
 # Technical decisions
