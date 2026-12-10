@@ -1,0 +1,24 @@
+{
+	"name": "Scheduled Trigger",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Started",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "legalopdatapipeline",
+					"type": "PipelineReference"
+				}
+			}
+		],
+		"type": "ScheduleTrigger",
+		"typeProperties": {
+			"recurrence": {
+				"frequency": "Day",
+				"interval": 1,
+				"startTime": "2026-12-10T12:25:00",
+				"timeZone": "AUS Eastern Standard Time"
+			}
+		}
+	}
+}
