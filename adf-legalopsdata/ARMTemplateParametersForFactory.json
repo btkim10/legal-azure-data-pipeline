@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adf-legalopsdata"
+		},
+		"AzureFunction1_functionKey": {
+			"value": ""
+		},
+		"AzureBlobStorage1_properties_typeProperties_serviceEndpoint": {
+			"value": "https://bsmain.blob.core.windows.net/"
+		},
+		"AzureFunction1_properties_typeProperties_functionAppUrl": {
+			"value": "https://decryptzipfile-defab8htdpeabcgp.australiaeast-01.azurewebsites.net"
+		},
+		"AzureKeyVault1_properties_typeProperties_baseUrl": {
+			"value": "https://LegalOpsDataProjectVault.vault.azure.net/"
+		},
+		"ls_adls_datalake_properties_typeProperties_url": {
+			"value": "https://legalopsdataadlsgen2.dfs.core.windows.net/"
+		}
+	}
+}
